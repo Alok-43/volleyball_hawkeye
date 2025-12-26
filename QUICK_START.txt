@@ -1,0 +1,63 @@
+================================================================================
+VOLleyball Analytics System - Quick Start Guide
+================================================================================
+
+HOW TO RUN:
+-----------
+
+1. PROCESS SINGLE VIDEO:
+   python main.py --input videos/your_video.mp4 --output output/result.mp4
+
+2. PROCESS ALL VIDEOS:
+   python batch_process.py
+
+3. PROCESS WITH PREVIEW (see live results):
+   python main.py --input videos/your_video.mp4 --output output/result.mp4 --preview
+
+
+OUTPUT LOCATION:
+----------------
+All processed videos are saved in: output/
+
+To open output folder:
+  python open_output.py
+
+To see output info:
+  python show_output.py
+
+
+WHAT YOU GET:
+------------
+- Left side: Original video with bounding boxes, track IDs, team labels
+- Right side: Top-down tactical map with player positions and ball trajectory
+
+
+FILE STRUCTURE:
+---------------
+videos/          - Put your input videos here
+output/          - Processed videos saved here
+main.py          - Main processing script
+batch_process.py - Process all videos at once
+
+
+TIPS:
+-----
+- First run downloads YOLOv8 model (~6MB) automatically
+- Processing takes ~1-5 seconds per frame
+- Use --preview flag to see results in real-time
+- Lower --conf value (e.g., 0.15) for more detections
+- Higher --conf value (e.g., 0.4) for fewer but more confident detections
+
+
+TROUBLESHOOTING:
+---------------
+- Video won't open? Check file path and format
+- No detections? Try --conf 0.15
+- Slow processing? Normal for high-resolution videos
+- Output won't play? Try VLC media player
+
+
+For detailed documentation, see: HOW_TO_RUN.md
+
+================================================================================
+
